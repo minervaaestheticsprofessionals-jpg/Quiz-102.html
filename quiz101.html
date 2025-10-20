@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Skin Type & Treatment Quiz</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600&display=swap');
+
+  body {
+    font-family: 'Montserrat', sans-serif;
+    background-color: #f8f5f1; /* soft cream, muted */
+    color: #4a4a4a;
+    margin: 0;
+    padding: 40px 20px;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+
+  .container {
+    background: #ffffff;
+    color: #3d3d3d;
+    max-width: 600px;
+    width: 100%;
+    border-radius: 16px;
+    padding: 45px 50px;
+    box-shadow: 0 10px 30px rgba(152, 129, 99, 0.15); /* muted warm shadow */
+    border: 2px solid #c3a885; /* soft muted gold */
+  }
+
+  h2 {
+    text-align: center;
+    margin-bottom: 35px;
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: #476b6b; /* muted teal */
+    letter-spacing: 0.07em;
+  }
+
+  .question {
+    margin-bottom: 32px;
+  }
+
+  .question p {
+    font-style: italic;
+    font-weight: 600;
+    font-size: 1.2rem;
+    margin-bottom: 14px;
+    color: #5a716f; /* soft teal-grey */
+  }
+
+  label {
+    display: block;
+    padding: 14px 18px;
+    margin-bottom: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+    border: 2px solid #ddd6c9;
+    font-size: 1.05rem;
+    color: #505050;
+    background-color: #faf7f2;
+  }
+
+  label:hover {
+    background-color: #d7e3e1; /* soft muted teal */
+    border-color: #7c9a99;
+    color: #3a4f4d;
+  }
+
+  input[type="radio"] {
+    margin-right: 16px;
+    accent-color: #c89b7a; /* muted warm coral */
+    cursor: pointer;
+    transform: scale(1.1);
+  }
+
+  button {
+    width: 100%;
+    background: linear-gradient(90deg, #c89b7a 0%, #b3a27f 100%); /* muted coral to gold gradient */
+    color: white;
+    font-weight: 700;
+    font-size: 1.3rem;
+    padding: 18px 0;
+    border: none;
+    border-radius: 14px;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(200, 155, 122, 0.35);
+    letter-spacing: 0.06em;
+    transition: background 0.35s ease;
+  }
+
+  button:hover {
+    background: linear-gradient(90deg, #b27f5e 0%, #9f8f6d 100%);
+  }
+
+  .result {
+    margin-top: 45px;
+    background: #f9f6f1; /* very soft cream */
+    color: #8c6d52; /* warm muted brown */
+    padding: 32px 38px;
+    border-radius: 16px;
+    box-shadow: 0 6px 28px rgba(140, 109, 82, 0.22);
+    font-size: 1.2rem;
+    line-height: 1.6;
+    border: 1.5px solid #e6dbc9;
+  }
+
+  .result h3 {
+    margin-top: 0;
+    color: #a57e55;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  /* Responsive tweaks */
+  @media (max-width: 650px) {
+    .container {
+      padding: 35px 30px;
+    }
+    h2 {
+      font-size: 1.8rem;
+    }
+    button {
+      font-size: 1.15rem;
+      padding: 16px 0;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <h2>Find Your Skin Type & Ideal Treatment</h2>
+  <form id="quizForm">
+    <div class="question">
+      <p>1. How does your skin typically feel by midday?</p>
+      <label><input type="radio" name="q1" value="A" required> Oily or shiny, especially in the T-zone</label>
+      <label><input type="radio" name="q1" value="B"> Tight, dry, or flaky</label>
+      <label><input type="radio" name="q1" value="C"> Balanced—not too oily or dry</label>
+      <label><input type="radio" name="q1" value="D"> Oily in some areas, dry in others</label>
+    </div>
+
+    <div class="question">
+      <p>2. What is your most common skin concern?</p>
+      <label><input type="radio" name="q2" value="A" required> Acne or clogged pores</label>
+      <label><input type="radio" name="q2" value="B"> Fine lines, dryness, or dullness</label>
+      <label><input type="radio" name="q2" value="C"> Loss of volume or sagging</label>
+      <label><input type="radio" name="q2" value="D"> Uneven tone, pigmentation, or scarring</label>
+    </div>
+
+    <div class="question">
+      <p>3. How does your skin react to new products?</p>
+      <label><input type="radio" name="q3" value="A" required> Rarely reacts, tolerates most products</label>
+      <label><input type="radio" name="q3" value="B"> Gets irritated or red easily</label>
+      <label><input type="radio" name="q3" value="C"> Occasional breakouts or dryness</label>
+      <label><input type="radio" name="q3" value="D"> No major issues, but sensitive to strong actives</label>
+    </div>
+
+    <div class="question">
+      <p>4. Which statement best describes your aesthetic goal?</p>
+      <label><input type="radio" name="q4" value="A" required> Clearer skin and smaller pores</label>
+      <label><input type="radio" name="q4" value="B"> Hydrated, glowing, and youthful-looking skin</label>
+      <label><input type="radio" name="q4" value="C"> More defined facial contours and reduced wrinkles</label>
+      <label><input type="radio" name="q4" value="D"> Smoother texture and improved skin tone</label>
+    </div>
+
+    <button type="submit">See Your Results</button>
+  </form>
+
+  <div id="result" class="result" style="display:none;"></div>
+</div>
+
+<script>
+document.getElementById('quizForm').addEventListener('submit', function(e) {
+  e.preventDefault();
+
+  const answers = [
+    this.q1.value,
+    this.q2.value,
+    this.q3.value,
+    this.q4.value,
+  ];
+
+  const counts = { A: 0, B: 0, C: 0, D: 0 };
+  answers.forEach(ans => counts[ans]++);
+
+  let maxCount = 0;
+  let skinType = '';
+  for (const [key, value] of Object.entries(counts)) {
+    if (value > maxCount) {
+      maxCount = value;
+      skinType = key;
+    }
+  }
+
+  let message = '';
+
+  switch(skinType) {
+    case 'A':
+      message = `<h3>Your Skin Type: Oily / Acne-Prone</h3>
+      <p>Recommended treatments include mesotherapy for acne control and oil regulation, chemical peels, and light-based therapies to improve skin clarity.</p>`;
+      break;
+    case 'B':
+      message = `<h3>Your Skin Type: Dry / Sensitive / Mature</h3>
+      <p>Ideal treatments are polynucleotides for hydration and repair, mesotherapy with vitamins and hyaluronic acid, and exosome therapy for deep rejuvenation.</p>`;
+      break;
+    case 'C':
+      message = `<h3>Your Skin Type: Normal / Combination</h3>
+      <p>Consider dermal fillers for subtle volume enhancement, mesotherapy for maintenance, and exosome or skin boosters for overall skin health.</p>`;
+      break;
+    case 'D':
+      message = `<h3>Your Skin Type: Pigmented / Uneven Tone</h3>
+      <p>Treatments such as mesotherapy with brightening ingredients, microneedling, and exosome therapy can help even skin tone and improve texture.</p>`;
+      break;
+    default:
+      message = `<p>Please complete all questions to get your result.</p>`;
+  }
+
+  const resultDiv = document.getElementById('result');
+  resultDiv.style.display = 'block';
+  resultDiv.innerHTML = message;
+});
+</script>
+
+</body>
+</html>
